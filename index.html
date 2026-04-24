@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>致雅奇：生日快乐</title>
+    <style>
+        body { 
+            margin: 0; 
+            background: #000; 
+            overflow: hidden; 
+            font-family: "PingFang SC", sans-serif; 
+            color: white; 
+        }
+        #canvas { 
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+        }
+        .content { 
+            position: relative; 
+            z-index: 10; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: center; 
+            height: 100vh; 
+            text-align: center; 
+            padding: 20px; 
+            transition: opacity 0.5s ease-in-out;
+        }
+        h1 { 
+            font-size: 2rem; 
+            margin-bottom: 20px; 
+            text-shadow: 0 0 10px #ff69b4; 
+        }
+        p { 
+            font-size: 1.1rem; 
+            line-height: 1.8; 
+            color: #eee; 
+        }
+        #start-btn { 
+            padding: 15px 30px; 
+            font-size: 1.2rem; 
+            background: transparent; 
+            border: 2px solid #ff69b4; 
+            color: #ff69b4; 
+            border-radius: 30px; 
+            cursor: pointer; 
+            animation: pulse 2s infinite; 
+            margin-top: 30px;
+            transition: all 0.3s ease;
+        }
+        #start-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 20px #ff69b4;
+        }
+        @keyframes pulse { 
+            0% { transform: scale(1); } 
+            50% { transform: scale(1.1); } 
+            100% { transform: scale(1); } 
+        }
+        .hidden { 
+            opacity: 0; 
+            pointer-events: none; 
+        }
+    </style>
+</head>
+<body>
+    <canvas id="canvas"></canvas>
+
+    <div id="scene1" class="content">
+        <h1>Hi, 雅奇 ✨</h1>
+        <p>这是为你准备的生日惊喜</p>
+        <button id="start-btn" onclick="startCeremony()">点击开启仪式</button>
+    </div>
+
+    <div id="scene2" class="content hidden">
+        <h1>生日快乐，雅奇 🎂</h1>
+        <p id="text-anim"></p>
+        <p style="font-size: 0.8rem; margin-top: 50px; color: #888;">(愿所有温柔都与你环环相扣)</p>
+    </div>
+
+    <script>
+        // 烟花特效逻辑
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        // 响应窗口大小变化
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        function startCeremony() {
+            document.getElementById('scene1').classList.add('hidden');
+            setTimeout(() => {
+                document.getElementById('scene2').classList.remove('hidden');
+                typeWriter();
+                createFireworkEffect();
+            }, 1000);
+        }
+
+        const message = "从海底捞的等位，到 KTV 的通宵...\n你的安心和温柔是我最珍视的礼物。\n希望未来的每一个时刻，我都能陪在你身边。";
+        let i = 0;
+        function typeWriter() {
+            if (i < message.length) {
+                document.getElementById("text-anim").innerHTML += message.charAt(i) === '\n' ? '<br>' : message.charAt(i);
+                i++;
+                setTimeout(typeWriter, 100);
+            }
+        }
+
+        function createFireworkEffect() {
+            // 创建粒子烟花效果
+            setInterval(() => {
+                ctx.fillStyle = `rgba(255, 105, 180, ${Math.random() * 0.2})`;
+                ctx.beginPath();
+                ctx.arc(Math.random() * canvas.width, Math.random() * canvas.height, Math.random() * 5, 0, Math.PI * 2);
+                ctx.fill();
+            }, 50);
+        }
+    </script>
+</body>
+</html>
